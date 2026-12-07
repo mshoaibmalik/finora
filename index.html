@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ExpenseFlow helps you track income, expenses, and your personal budget.">
+  <title>ExpenseFlow | Personal Expense Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Responsive navigation -->
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#dashboard" aria-label="ExpenseFlow home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>ExpenseFlow</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+        aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#transactions">Transactions</a></li>
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="modal" data-bs-target="#aboutModal">About</button>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-theme-toggle" id="darkModeToggle" type="button" aria-pressed="false"
+              title="Switch to dark mode">
+              <span aria-hidden="true" class="theme-icon">◐</span>
+              <span class="theme-label">Dark mode</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Welcome section and dashboard totals -->
+    <section class="dashboard-section" id="dashboard">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR FINANCES, AT A GLANCE</p>
+            <h1>Manage Your Money Smarter</h1>
+            <p class="hero-description">Track your income, monitor expenses, and stay in control of your finances.</p>
+          </div>
+          <button class="btn btn-primary-custom" id="openTransactionForm" type="button">
+            <span aria-hidden="true">＋</span> Add New Expense
+          </button>
+        </div>
+
+        <div class="row g-3 summary-grid" aria-label="Financial summary">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="summary-card">
+              <div class="summary-topline"><span>Total Balance</span><span class="summary-icon balance-icon" aria-hidden="true">◎</span></div>
+              <p class="summary-value" id="totalBalance">PKR 0</p>
+              <p class="summary-note">Income minus expenses</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="summary-card">
+              <div class="summary-topline"><span>Total Income</span><span class="summary-icon income-icon" aria-hidden="true">↗</span></div>
+              <p class="summary-value" id="totalIncome">PKR 0</p>
+              <p class="summary-note">Money received</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="summary-card">
+              <div class="summary-topline"><span>Total Expenses</span><span class="summary-icon expense-icon" aria-hidden="true">↘</span></div>
+              <p class="summary-value" id="totalExpenses">PKR 0</p>
+              <p class="summary-note">Money spent</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="summary-card">
+              <div class="summary-topline"><span>Total Transactions</span><span class="summary-icon count-icon" aria-hidden="true">≡</span></div>
+              <p class="summary-value" id="totalTransactions">0</p>
+              <p class="summary-note">All recorded activity</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction form and expense category overview -->
+    <section class="content-section" aria-label="Manage your transactions">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-lg-7">
+            <section class="content-card form-card" aria-labelledby="formHeading">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">TRANSACTION DETAILS</p>
+                  <h2 id="formHeading">Add a transaction</h2>
+                </div>
+                <span class="section-heading-icon" aria-hidden="true">＋</span>
+              </div>
+
+              <div class="alert alert-success success-alert" id="successMessage" role="status" aria-live="polite">
+                Transaction added successfully.
+              </div>
+
+              <div id="transactionFormPanel">
+                <form id="transactionForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label" for="transactionTitle">Transaction title</label>
+                      <input class="form-control" id="transactionTitle" name="title" type="text"
+                        placeholder="e.g. Monthly salary" maxlength="60" required>
+                      <div class="invalid-feedback">Please enter a transaction title.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="transactionAmount">Amount (PKR)</label>
+                      <div class="input-group">
+                        <span class="input-group-text">PKR</span>
+                        <input class="form-control" id="transactionAmount" name="amount" type="number"
+                          min="0.01" step="0.01" placeholder="0.00" required>
+                        <div class="invalid-feedback">Enter an amount greater than zero.</div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="transactionType">Transaction type</label>
+                      <select class="form-select" id="transactionType" name="type" required>
+                        <option value="" selected disabled>Choose type</option>
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                      </select>
+                      <div class="invalid-feedback">Please choose a transaction type.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="transactionCategory">Category</label>
+                      <select class="form-select" id="transactionCategory" name="category" required>
+                        <option value="" selected disabled>Choose category</option>
+                        <option>Food</option>
+                        <option>Transportation</option>
+                        <option>Education</option>
+                        <option>Shopping</option>
+                        <option>Entertainment</option>
+                        <option>Bills</option>
+                        <option>Healthcare</option>
+                        <option>Salary</option>
+                        <option>Other</option>
+                      </select>
+                      <div class="invalid-feedback">Please choose a category.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label class="form-label" for="transactionDate">Date</label>
+                      <input class="form-control" id="transactionDate" name="date" type="date" required>
+                      <div class="invalid-feedback">Please choose a date.</div>
+                    </div>
+                    <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-1">
+                      <button class="btn btn-primary-custom" type="submit">Save transaction</button>
+                      <button class="btn btn-secondary-custom" id="clearFormButton" type="reset">Clear form</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <section class="content-card overview-card" aria-labelledby="overviewHeading">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">SPENDING BREAKDOWN</p>
+                  <h2 id="overviewHeading">Expense overview</h2>
+                </div>
+                <span class="section-heading-icon overview-icon" aria-hidden="true">◔</span>
+              </div>
+              <p class="muted-copy">See how your expenses are distributed by category.</p>
+              <div id="expenseOverview" class="overview-list"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable transaction history -->
+    <section class="content-section transactions-section" id="transactions">
+      <div class="container">
+        <section class="content-card" aria-labelledby="transactionsHeading">
+          <div class="section-heading transactions-heading">
+            <div>
+              <p class="eyebrow">YOUR ACTIVITY</p>
+              <h2 id="transactionsHeading">Transaction history</h2>
+            </div>
+            <span class="transaction-count" id="visibleTransactionCount">0 records</span>
+          </div>
+
+          <div class="row g-2 filter-row">
+            <div class="col-12 col-md-5">
+              <label class="visually-hidden" for="transactionSearch">Search by title</label>
+              <div class="input-group search-control">
+                <span class="input-group-text" aria-hidden="true">⌕</span>
+                <input class="form-control" id="transactionSearch" type="search" placeholder="Search by title">
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+              <label class="visually-hidden" for="typeFilter">Filter by type</label>
+              <select class="form-select" id="typeFilter">
+                <option value="All">All types</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6 col-md-4">
+              <label class="visually-hidden" for="categoryFilter">Filter by category</label>
+              <select class="form-select" id="categoryFilter">
+                <option value="All">All categories</option>
+                <option>Food</option>
+                <option>Transportation</option>
+                <option>Education</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+                <option>Bills</option>
+                <option>Healthcare</option>
+                <option>Salary</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive transaction-table-wrap">
+            <table class="table align-middle transaction-table">
+              <thead>
+                <tr>
+                  <th scope="col">Transaction</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Type</th>
+                  <th scope="col" class="text-end">Amount</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="transaction-card" id="transactionTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-state-icon" aria-hidden="true">▤</span>
+            <h3>No transactions found</h3>
+            <p>Try changing your search or filters, or add a new transaction.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Application footer -->
+  <footer class="app-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div>
+        <a class="footer-brand" href="#dashboard">ExpenseFlow</a>
+        <p>Simple tools to make every rupee count.</p>
+      </div>
+      <div class="footer-meta text-md-end">
+        <p>© <span id="currentYear"></span> ExpenseFlow. All rights reserved.</p>
+        <p>Web Engineering Lab student project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- About dialog -->
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="aboutModalLabel">About ExpenseFlow</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          ExpenseFlow is a simple personal finance dashboard for recording income and expenses, reviewing your balance,
+          and understanding where your money goes. Your transactions stay in this page's JavaScript memory.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
