@@ -24,9 +24,7 @@ let successMessageTimer;
 
 // Format all monetary values consistently in Pakistani rupees.
 function formatCurrency(amount) {
-  return new Intl.NumberFormat("en-PK", {
-    style: "currency",
-    currency: "PKR",
+  return "PKR " + new Intl.NumberFormat("en-PK", {
     maximumFractionDigits: 0
   }).format(amount);
 }
@@ -109,19 +107,20 @@ function renderTransactions(records) {
     const row = $("<tr>")
       .attr("id", "transaction-row-" + transaction.id)
       .addClass("transaction-row");
-    const titleCell = $("<td>").append(
+    const titleCell = $("<td>").attr("data-label", "Transaction").append(
       $("<span>").addClass("transaction-title").text(transaction.title)
     );
-    const categoryCell = $("<td>").append(
+    const categoryCell = $("<td>").attr("data-label", "Category").append(
       $("<span>").addClass("category-label").text(transaction.category)
     );
-    const dateCell = $("<td>").text(formatDate(transaction.date));
-    const typeCell = $("<td>").append(
+    const dateCell = $("<td>").attr("data-label", "Date").text(formatDate(transaction.date));
+    const typeCell = $("<td>").attr("data-label", "Type").append(
       $("<span>")
         .addClass("type-badge " + (isIncome ? "type-income" : "type-expense"))
         .text(transaction.type)
     );
     const amountCell = $("<td>")
+      .attr("data-label", "Amount")
       .addClass("text-end " + (isIncome ? "amount-income" : "amount-expense"))
       .text((isIncome ? "+" : "−") + formatCurrency(transaction.amount));
     const actionButton = $("<button>")
@@ -129,8 +128,8 @@ function renderTransactions(records) {
       .addClass("delete-transaction")
       .attr("aria-label", "Delete " + transaction.title)
       .attr("title", "Delete transaction")
-      .text("×");
-    const actionCell = $("<td>").addClass("text-end").append(actionButton);
+      .text("Delete");
+    const actionCell = $("<td>").attr("data-label", "").addClass("text-end").append(actionButton);
 
     row.append(titleCell, categoryCell, dateCell, typeCell, amountCell, actionCell);
     tableBody.append(row);
@@ -232,7 +231,19 @@ $(document).ready(function () {
   });
   $("input[type='text']").attr("autocomplete", "off");
   $("#transactionFormPanel").hide();
-  $("#currentYear").text(new Date().getFullYear());
+  const today = new Date();
+  const hour = today.getHours();
+  const greeting = hour < 12 ? "Good morning." : hour < 17 ? "Good afternoon." : "Good evening.";
+  $("#currentYear").text(today.getFullYear());
+  $("#dashboardDate").text(
+    new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "2-digit",
+      year: "numeric"
+    }).format(today).toUpperCase()
+  );
+  $("#greetingHeading").text(greeting);
 
   // Wire the form submission and clear custom feedback when the amount changes.
   $("#transactionForm").on("submit", function (event) {

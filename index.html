@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ExpenseFlow helps you track income, expenses, and your personal budget.">
-  <title>ExpenseFlow | Personal Expense Tracker</title>
+  <meta name="description" content="Finora helps you manage your personal finances with clarity.">
+  <title>Finora | Personal Finance Manager</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- Responsive navigation -->
   <nav class="navbar navbar-expand-lg app-navbar sticky-top">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#dashboard" aria-label="ExpenseFlow home">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span>ExpenseFlow</span>
+      <a class="navbar-brand" href="#dashboard" aria-label="Finora home">
+        Finora<span class="brand-period">.</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
         aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,7 +33,6 @@
           <li class="nav-item ms-lg-2">
             <button class="btn btn-theme-toggle" id="darkModeToggle" type="button" aria-pressed="false"
               title="Switch to dark mode">
-              <span aria-hidden="true" class="theme-icon">◐</span>
               <span class="theme-label">Dark mode</span>
             </button>
           </li>
@@ -45,42 +47,42 @@
       <div class="container">
         <div class="hero-panel">
           <div class="hero-copy">
-            <p class="eyebrow">YOUR FINANCES, AT A GLANCE</p>
-            <h1>Manage Your Money Smarter</h1>
-            <p class="hero-description">Track your income, monitor expenses, and stay in control of your finances.</p>
+            <p class="eyebrow dashboard-date" id="dashboardDate">MONDAY, DECEMBER 07, 2026</p>
+            <h1 id="greetingHeading">Good morning.</h1>
+            <p class="hero-description">Here's your financial overview.</p>
           </div>
           <button class="btn btn-primary-custom" id="openTransactionForm" type="button">
-            <span aria-hidden="true">＋</span> Add New Expense
+            Add transaction
           </button>
         </div>
 
         <div class="row g-3 summary-grid" aria-label="Financial summary">
-          <div class="col-12 col-sm-6 col-xl-3">
-            <article class="summary-card">
-              <div class="summary-topline"><span>Total Balance</span><span class="summary-icon balance-icon" aria-hidden="true">◎</span></div>
+          <div class="col-12 col-xl-6">
+            <article class="summary-card balance-card">
+              <div class="summary-topline"><span>Total balance</span></div>
               <p class="summary-value" id="totalBalance">PKR 0</p>
-              <p class="summary-note">Income minus expenses</p>
+              <p class="summary-note">Your available balance</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-xl-3">
+          <div class="col-12 col-sm-4 col-xl-2">
             <article class="summary-card">
-              <div class="summary-topline"><span>Total Income</span><span class="summary-icon income-icon" aria-hidden="true">↗</span></div>
+              <div class="summary-topline"><span>Income</span></div>
               <p class="summary-value" id="totalIncome">PKR 0</p>
               <p class="summary-note">Money received</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-xl-3">
+          <div class="col-12 col-sm-4 col-xl-2">
             <article class="summary-card">
-              <div class="summary-topline"><span>Total Expenses</span><span class="summary-icon expense-icon" aria-hidden="true">↘</span></div>
+              <div class="summary-topline"><span>Expenses</span></div>
               <p class="summary-value" id="totalExpenses">PKR 0</p>
               <p class="summary-note">Money spent</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-xl-3">
+          <div class="col-12 col-sm-4 col-xl-2">
             <article class="summary-card">
-              <div class="summary-topline"><span>Total Transactions</span><span class="summary-icon count-icon" aria-hidden="true">≡</span></div>
+              <div class="summary-topline"><span>Transactions</span></div>
               <p class="summary-value" id="totalTransactions">0</p>
-              <p class="summary-note">All recorded activity</p>
+              <p class="summary-note">Recorded activity</p>
             </article>
           </div>
         </div>
@@ -98,7 +100,6 @@
                   <p class="eyebrow">TRANSACTION DETAILS</p>
                   <h2 id="formHeading">Add a transaction</h2>
                 </div>
-                <span class="section-heading-icon" aria-hidden="true">＋</span>
               </div>
 
               <div class="alert alert-success success-alert" id="successMessage" role="status" aria-live="polite">
@@ -170,7 +171,6 @@
                   <p class="eyebrow">SPENDING BREAKDOWN</p>
                   <h2 id="overviewHeading">Expense overview</h2>
                 </div>
-                <span class="section-heading-icon overview-icon" aria-hidden="true">◔</span>
               </div>
               <p class="muted-copy">See how your expenses are distributed by category.</p>
               <div id="expenseOverview" class="overview-list"></div>
@@ -187,7 +187,7 @@
           <div class="section-heading transactions-heading">
             <div>
               <p class="eyebrow">YOUR ACTIVITY</p>
-              <h2 id="transactionsHeading">Transaction history</h2>
+              <h2 id="transactionsHeading">Recent transactions</h2>
             </div>
             <span class="transaction-count" id="visibleTransactionCount">0 records</span>
           </div>
@@ -195,10 +195,7 @@
           <div class="row g-2 filter-row">
             <div class="col-12 col-md-5">
               <label class="visually-hidden" for="transactionSearch">Search by title</label>
-              <div class="input-group search-control">
-                <span class="input-group-text" aria-hidden="true">⌕</span>
-                <input class="form-control" id="transactionSearch" type="search" placeholder="Search by title">
-              </div>
+              <input class="form-control" id="transactionSearch" type="search" placeholder="Search transactions">
             </div>
             <div class="col-12 col-sm-6 col-md-3">
               <label class="visually-hidden" for="typeFilter">Filter by type</label>
@@ -241,7 +238,6 @@
             </table>
           </div>
           <div class="empty-state" id="emptyState" hidden>
-            <span class="empty-state-icon" aria-hidden="true">▤</span>
             <h3>No transactions found</h3>
             <p>Try changing your search or filters, or add a new transaction.</p>
           </div>
@@ -254,11 +250,11 @@
   <footer class="app-footer">
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
       <div>
-        <a class="footer-brand" href="#dashboard">ExpenseFlow</a>
-        <p>Simple tools to make every rupee count.</p>
+        <a class="footer-brand" href="#dashboard">Finora</a>
+        <p>Personal finance, made clear.</p>
       </div>
       <div class="footer-meta text-md-end">
-        <p>© <span id="currentYear"></span> ExpenseFlow. All rights reserved.</p>
+        <p>© <span id="currentYear"></span> Finora. All rights reserved.</p>
         <p>Web Engineering Lab student project</p>
       </div>
     </div>
@@ -269,11 +265,11 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="aboutModalLabel">About ExpenseFlow</h2>
+          <h2 class="modal-title fs-5" id="aboutModalLabel">About Finora</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          ExpenseFlow is a simple personal finance dashboard for recording income and expenses, reviewing your balance,
+          Finora is a personal finance dashboard for recording income and expenses, reviewing your balance,
           and understanding where your money goes. Your transactions stay in this page's JavaScript memory.
         </div>
         <div class="modal-footer">
